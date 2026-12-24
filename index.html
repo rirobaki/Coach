@@ -119,6 +119,7 @@
   .nav-btn.next { background: var(--ink); color: #fff; border-color: var(--ink); }
   .nav-btn:disabled { opacity: .35; cursor: default; }
   .m-pos { color: var(--muted); font-size: 14px; font-weight: 600; }
+  .skip-msg { width: 100%; height: 100%; display: grid; place-items: center; color: #fff; font-size: 18px; text-align: center; padding: 20px; background: #1b1f2a; }
   .dd-head { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 10px 10px 4px; }
   .grid-head { grid-column: 1 / -1; font-size: 22px; margin-top: 8px; }
   .modal-info h3 { font-size: 20px; }
@@ -369,6 +370,8 @@ const TEXT = {
     watchNow: "Press ▶ to watch the full playlist.",
     openYT: "Video not playing? Watch on YouTube ↗",
     next: "Next ▶", prev: "◀ Previous",
+    skipping: "This video isn't available — going to the next one…",
+    unavailable: "This video isn't available.",
     loading: "Loading videos…",
     allVideosTitle: "All Videos",
     startHere: "Start here",
@@ -396,6 +399,8 @@ const TEXT = {
     watchNow: "पूरी प्लेलिस्ट देखने के लिए ▶ दबाएँ।",
     openYT: "वीडियो नहीं चल रहा? YouTube पर देखें ↗",
     next: "अगला ▶", prev: "◀ पिछला",
+    skipping: "यह वीडियो उपलब्ध नहीं है — अगला वीडियो चल रहा है…",
+    unavailable: "यह वीडियो उपलब्ध नहीं है।",
     loading: "वीडियो लोड हो रहे हैं…",
     allVideosTitle: "सभी वीडियो",
     startHere: "यहाँ से शुरू करें",
@@ -483,7 +488,8 @@ const listFor = tab => ALL.filter(v => v.tab === tab).sort(cmpVideos);
 const allSorted = () => [...ALL].sort(cmpVideos);
 
 /* ---------- Turning YouTube playlists into individual videos ---------- */
-const PL = {};   // playlistId -> { state: "loading" | "ok" | "error", items: [{ id, title }] }
+const PL = {};
+const BAD = new Set();   // videos found to be unavailable during this visit   // playlistId -> { state: "loading" | "ok" | "error", items: [{ id, title }] }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 function qNum(title) {
   const m = String(title || "").match(/(?:प्रश्न|question|ques|q)\s*(?:no\.?|number|संख्या|नंबर|सं\.?)?\s*[:#.\-]?\s*(\d{1,3})/i);
@@ -533,7 +539,7 @@ async function titleViaPlayer(p, vid) {
   } catch (e) {}
   return "";
 }
-const plCacheKey = id => "mathsite-pl3-" + id;
+const plCacheKey = id => "mathsite-pl4-" + id;
 function cachedPlaylist(listId) {
   try {
     const c = JSON.parse(localStorage.getItem(plCacheKey(listId)) || "null");
@@ -557,8 +563,11 @@ async function expandPlaylistNow(listId) {
     if (!ids || !ids.length) throw new Error("empty playlist");
     const titles = await Promise.all(ids.map(titleViaOembed));
     for (let i = 0; i < ids.length; i++) if (!titles[i]) titles[i] = await titleViaPlayer(p, ids[i]);
-    const items = ids.map((id, i) => ({ id, title: titles[i] || "" }));
-    try { if (items.every(x => x.title)) localStorage.setItem(key, JSON.stringify({ t: Date.now(), items })); } catch (e) {}
+    const haveTitles = titles.some(Boolean);
+    let items = ids.map((id, i) => ({ id, title: titles[i] || "" }));
+    // A video with no title while the others have one is deleted, private or unavailable — leave it out
+    if (haveTitles) items = items.filter(x => x.title);
+    try { if (haveTitles && items.length) localStorage.setItem(key, JSON.stringify({ t: Date.now(), items })); } catch (e) {}
     return items;
   } finally {
     try { p.destroy(); } catch (e) {}
@@ -585,10 +594,10 @@ function plState(tab) {   // what's still loading / failed for a tab
 
 function rebuild() {
   ALL = [];
-  TABS.forEach(tab => VIDEOS[tab].forEach(v => ALL.push({ ...v, tab })));
+  TABS.forEach(tab => VIDEOS[tab].forEach(v => { if (!BAD.has(videoId(v))) ALL.push({ ...v, tab }); }));
   (VIDEOS.playlists || []).forEach((pl, gi) => {
     const st = PL[plId(pl.id)]; if (!st || st.state !== "ok") return;
-    st.items.forEach((x, k) => {
+    st.items.filter(x => !BAD.has(x.id)).forEach((x, k) => {
       const n = qNum(x.title);
       ALL.push({
         youtube: x.id, tab: pl.tab || "competition", group: gi, groupTitle: pl.title, pos: k,
@@ -708,44 +717,77 @@ function renderGrid() {
 function renderAll() { renderStatic(); renderTabs(); renderFeatured(); renderGrid(); }
 
 /* ---------- Player with Previous / Next ---------- */
-let seq = [], seqPos = -1;
-function openVideo(i) {
-  const v = ALL[i]; if (!v) return;
-  const id = videoId(v); if (!id) return;
-  seq = listFor(v.tab).filter(x => x.group === v.group).map(x => ALL.indexOf(x));   // stay within the same class/playlist
-  seqPos = seq.indexOf(i);
-  $("frame").innerHTML = `<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen title="${esc(fullTitle(v))}"></iframe>`;
-  $("mTitle").textContent = fullTitle(v);
-  $("mDesc").textContent = v.group != null ? "" : pick(v.description);
+let seq = [], seqPos = -1, curVid = "", modalPlayer = null, skipTimer = null;
+const IFRAME_ALLOW = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
+function stopPlayer() {
+  clearTimeout(skipTimer);
+  if (modalPlayer) { try { modalPlayer.destroy(); } catch (e) {} modalPlayer = null; }
+  $("frame").innerHTML = "";
+}
+function updateNav() {
   $("prevBtn").textContent = t("prev"); $("nextBtn").textContent = t("next");
   $("prevBtn").disabled = seqPos <= 0;
   $("nextBtn").disabled = seqPos < 0 || seqPos >= seq.length - 1;
   $("mPos").textContent = seqPos >= 0 ? `${seqPos + 1} / ${seq.length}` : "";
   $("modalNav").hidden = seq.length < 2;
+}
+function seqFor(v) { return listFor(v.tab).filter(x => x.group === v.group).map(x => ALL.indexOf(x)); }   // stay within the same class
+function openVideo(i) {
+  const v = ALL[i]; if (!v) return;
+  const id = videoId(v); if (!id) return;
+  stopPlayer();
+  curVid = id;
+  seq = seqFor(v); seqPos = seq.indexOf(i);
+  if (window.YT && window.YT.Player) {
+    // YouTube's player API lets the site notice when a video can't be played
+    $("frame").innerHTML = '<div id="ytMount"></div>';
+    modalPlayer = new YT.Player("ytMount", {
+      width: "100%", height: "100%", videoId: id,
+      playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+      events: { onError: e => onVideoError(id, e.data) }
+    });
+  } else {
+    $("frame").innerHTML = `<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" allow="${IFRAME_ALLOW}" allowfullscreen title="${esc(fullTitle(v))}"></iframe>`;
+  }
+  $("mTitle").textContent = fullTitle(v);
+  $("mDesc").textContent = v.group != null ? "" : pick(v.description);
+  updateNav();
   $("modal").classList.add("open"); $("modal").setAttribute("aria-hidden", "false");
+}
+/* A video that is deleted, private, or not allowed on other sites:
+   remove it from the site and go on to the next video */
+function onVideoError(id, code) {
+  if (![100, 101, 150].includes(+code) || id !== curVid) return;
+  const nextIdx = seqPos >= 0 && seqPos < seq.length - 1 ? seq[seqPos + 1] : -1;
+  const nextId = nextIdx >= 0 ? videoId(ALL[nextIdx]) : "";
+  BAD.add(id);
+  rebuild(); renderAll();
+  if (modalPlayer) { try { modalPlayer.destroy(); } catch (e) {} modalPlayer = null; }
+  $("frame").innerHTML = `<div class="skip-msg">${esc(t(nextId ? "skipping" : "unavailable"))}</div>`;
+  $("modalNav").hidden = true;
+  skipTimer = setTimeout(() => {
+    if (!$("modal").classList.contains("open") || curVid !== id) return;
+    const j = nextId ? ALL.findIndex(v => videoId(v) === nextId) : -1;
+    if (j >= 0) openVideo(j); else closeVideo();
+  }, 1500);
 }
 function openPlaylist(i) {
   const p = (VIDEOS.playlists || [])[i]; if (!p || !plId(p.id)) return;
-  $("frame").innerHTML = `<iframe referrerpolicy="strict-origin-when-cross-origin" src="${plSrc(plId(p.id), true)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen title="${esc(pick(p.title))}"></iframe>`;
+  stopPlayer(); curVid = ""; seq = []; seqPos = -1;
+  $("frame").innerHTML = `<iframe referrerpolicy="strict-origin-when-cross-origin" src="${plSrc(plId(p.id), true)}" allow="${IFRAME_ALLOW}" allowfullscreen title="${esc(pick(p.title))}"></iframe>`;
   $("mTitle").textContent = pick(p.title);
   $("mDesc").textContent = t("playlistHint");
   $("modalNav").hidden = true;
   $("modal").classList.add("open"); $("modal").setAttribute("aria-hidden", "false");
 }
-function refreshOpenPlayerNav() {
-  if (!$("modal").classList.contains("open") || seqPos < 0) return;
-  const cur = $("frame").querySelector("iframe"); if (!cur) return;
-  const m = cur.src.match(/embed\/([A-Za-z0-9_-]{11})/); if (!m) return;
-  const i = ALL.findIndex(v => videoId(v) === m[1]); if (i < 0) return;
-  const v = ALL[i];
-  seq = listFor(v.tab).filter(x => x.group === v.group).map(x => ALL.indexOf(x));
-  seqPos = seq.indexOf(i);
-  $("prevBtn").disabled = seqPos <= 0;
-  $("nextBtn").disabled = seqPos < 0 || seqPos >= seq.length - 1;
-  $("mPos").textContent = seqPos >= 0 ? `${seqPos + 1} / ${seq.length}` : "";
-  $("modalNav").hidden = seq.length < 2;
+function refreshOpenPlayerNav() {   // keep Previous/Next right if the list changes while a video is open
+  if (!$("modal").classList.contains("open") || !curVid || BAD.has(curVid)) return;
+  const i = ALL.findIndex(v => videoId(v) === curVid); if (i < 0) return;
+  seq = seqFor(ALL[i]); seqPos = seq.indexOf(i);
+  updateNav();
 }
-function closeVideo() { $("modal").classList.remove("open"); $("modal").setAttribute("aria-hidden", "true"); $("frame").innerHTML = ""; }
+function closeVideo() { stopPlayer(); curVid = ""; $("modal").classList.remove("open"); $("modal").setAttribute("aria-hidden", "true"); }
+
 
 async function loadPublic() {
   try {
