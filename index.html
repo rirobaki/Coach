@@ -121,6 +121,7 @@
   .m-pos { color: var(--muted); font-size: 14px; font-weight: 600; }
   .skip-msg { width: 100%; height: 100%; display: grid; place-items: center; color: #fff; font-size: 18px; text-align: center; padding: 20px; background: #1b1f2a; }
   .dd-head { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 10px 10px 4px; }
+  .more-soon { grid-column: 1 / -1; text-align: center; font-size: 18px; font-weight: 600; color: var(--muted); padding: 26px 20px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
   .grid-head { grid-column: 1 / -1; font-size: 22px; margin-top: 8px; }
   .modal-info h3 { font-size: 20px; }
   .modal-info p { color: var(--muted); font-size: 14px; margin-top: 4px; }
@@ -370,6 +371,7 @@ const TEXT = {
     watchNow: "Press ▶ to watch the full playlist.",
     openYT: "Video not playing? Watch on YouTube ↗",
     next: "Next ▶", prev: "◀ Previous",
+    moreSoon: "More videos coming soon!",
     skipping: "This video isn't available — going to the next one…",
     unavailable: "This video isn't available.",
     loading: "Loading videos…",
@@ -399,6 +401,7 @@ const TEXT = {
     watchNow: "पूरी प्लेलिस्ट देखने के लिए ▶ दबाएँ।",
     openYT: "वीडियो नहीं चल रहा? YouTube पर देखें ↗",
     next: "अगला ▶", prev: "◀ पिछला",
+    moreSoon: "और वीडियो जल्द आ रहे हैं!",
     skipping: "यह वीडियो उपलब्ध नहीं है — अगला वीडियो चल रहा है…",
     unavailable: "यह वीडियो उपलब्ध नहीं है।",
     loading: "वीडियो लोड हो रहे हैं…",
@@ -709,7 +712,7 @@ function renderGrid() {
         ${v.group == null && pick(v.description) ? `<p>${esc(pick(v.description))}</p>` : `<p></p>`}
         ${v.date ? `<div class="meta">${esc(t("posted"))} ${esc(formatDate(v.date))}</div>` : ""}
       </div>
-    </article>`; }).join("") + (st.loading ? `<div class="empty">${esc(t("loading"))}</div>` : "")
+    </article>`; }).join("") + (st.loading ? `<div class="empty">${esc(t("loading"))}</div>` : `<div class="more-soon">✨ ${esc(t("moreSoon"))}</div>`)
     : `<div class="empty">${esc(t(st.loading ? "loading" : "noVideos"))}</div>`;
   $("library").hidden = !list.length && !st.loading && st.failed.length > 0;
   renderPlaylists();
