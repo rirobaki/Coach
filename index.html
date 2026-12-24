@@ -419,6 +419,11 @@ const DEFAULT_PLAYLISTS = [
     id: "PLL9OWnnOKzjM",
     tab: "competition",
     title: { en: "Class 5–6 · Exam Question Solutions", hi: "कक्षा 5–6 · परीक्षा प्रश्नों के हल" }
+  },
+  {
+    id: "PLDjHXhdlLiRQ",
+    tab: "competition",
+    title: { en: "Class 7–8 · Exam Question Solutions", hi: "कक्षा 7–8 · परीक्षा प्रश्नों के हल" }
   }
 ];
 
@@ -528,12 +533,22 @@ async function titleViaPlayer(p, vid) {
   } catch (e) {}
   return "";
 }
-async function expandPlaylist(listId) {
-  const key = "mathsite-pl2-" + listId;
+const plCacheKey = id => "mathsite-pl3-" + id;
+function cachedPlaylist(listId) {
   try {
-    const c = JSON.parse(localStorage.getItem(key) || "null");
-    if (c && Date.now() - c.t < 3 * 3600 * 1000 && Array.isArray(c.items) && c.items.length) return c.items;
+    const c = JSON.parse(localStorage.getItem(plCacheKey(listId)) || "null");
+    if (c && Array.isArray(c.items) && c.items.length) return c.items;
   } catch (e) {}
+  return null;
+}
+let ytQueue = Promise.resolve();   // read playlists one at a time (more reliable)
+function expandPlaylist(listId) {
+  const job = ytQueue.then(() => expandPlaylistNow(listId));
+  ytQueue = job.catch(() => {});
+  return job;
+}
+async function expandPlaylistNow(listId) {
+  const key = plCacheKey(listId);
   await loadYT();
   const { p, box } = await hiddenPlayer({ listType: "playlist", list: listId });
   try {
@@ -553,12 +568,14 @@ async function expandPlaylist(listId) {
 function loadPlaylists() {
   (VIDEOS.playlists || []).forEach(pl => {
     const id = plId(pl.id); if (!id || PL[id]) return;
-    PL[id] = { state: "loading", items: [] };
-    expandPlaylist(id)
+    const saved = cachedPlaylist(id);
+    PL[id] = saved ? { state: "ok", items: saved } : { state: "loading", items: [] };
+    expandPlaylist(id)                       // always get the latest list from YouTube
       .then(items => { PL[id] = { state: "ok", items }; })
-      .catch(() => { PL[id] = { state: "error", items: [] }; })
-      .finally(() => { rebuild(); renderAll(); });
+      .catch(() => { if (!saved) PL[id] = { state: "error", items: [] }; })
+      .finally(() => { rebuild(); renderAll(); refreshOpenPlayerNav(); });
   });
+  rebuild(); renderAll();   // show any saved lists right away
 }
 function plState(tab) {   // what's still loading / failed for a tab
   const pls = (VIDEOS.playlists || []).map((p, i) => ({ ...p, i })).filter(p => plId(p.id) && (tab === "home" || p.tab === tab));
@@ -714,6 +731,19 @@ function openPlaylist(i) {
   $("mDesc").textContent = t("playlistHint");
   $("modalNav").hidden = true;
   $("modal").classList.add("open"); $("modal").setAttribute("aria-hidden", "false");
+}
+function refreshOpenPlayerNav() {
+  if (!$("modal").classList.contains("open") || seqPos < 0) return;
+  const cur = $("frame").querySelector("iframe"); if (!cur) return;
+  const m = cur.src.match(/embed\/([A-Za-z0-9_-]{11})/); if (!m) return;
+  const i = ALL.findIndex(v => videoId(v) === m[1]); if (i < 0) return;
+  const v = ALL[i];
+  seq = listFor(v.tab).filter(x => x.group === v.group).map(x => ALL.indexOf(x));
+  seqPos = seq.indexOf(i);
+  $("prevBtn").disabled = seqPos <= 0;
+  $("nextBtn").disabled = seqPos < 0 || seqPos >= seq.length - 1;
+  $("mPos").textContent = seqPos >= 0 ? `${seqPos + 1} / ${seq.length}` : "";
+  $("modalNav").hidden = seq.length < 2;
 }
 function closeVideo() { $("modal").classList.remove("open"); $("modal").setAttribute("aria-hidden", "true"); $("frame").innerHTML = ""; }
 
