@@ -163,6 +163,23 @@
   .msg-own { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 3px 10px; font-size: 12px; font-weight: 600; color: var(--ink); }
   .msg-own.ok { border-color: #bfe3d6; color: var(--ok); }
   @media (max-width: 640px) { .req-row { grid-template-columns: 1fr; } }
+  .req-tab { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 12px; padding: 11px 22px; font-size: 16px; font-weight: 700; color: #fff; background: linear-gradient(135deg, #0f8a6c, #1fae84); box-shadow: 0 4px 14px rgba(15,138,108,.28); transition: transform .15s, box-shadow .15s; }
+  .req-tab:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(15,138,108,.36); }
+  @media (max-width: 640px) { .req-tab { margin-left: 0; width: 100%; justify-content: center; padding: 13px 18px; margin-top: 4px; } }
+  .replies { margin: 8px 0 0 14px; padding-left: 12px; border-left: 3px solid var(--line); display: grid; gap: 6px; }
+  .reply { font-size: 14px; }
+  .reply .r-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 13px; }
+  .reply .r-name { font-weight: 700; }
+  .reply .r-host { font-size: 11px; font-weight: 700; color: #fff; background: var(--ok); border-radius: 6px; padding: 1px 7px; }
+  .reply .r-text { white-space: pre-wrap; word-break: break-word; }
+  .reply.host { background: #f2faf7; border-radius: 8px; padding: 6px 8px; margin-left: -8px; }
+  .r-del { border: 0; background: none; color: var(--danger); font-size: 12px; font-weight: 600; padding: 0 4px; }
+  .reply-btn { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 3px 10px; font-size: 12px; font-weight: 600; color: var(--accent); }
+  .reply-form { margin: 8px 0 0 14px; display: grid; gap: 6px; }
+  .reply-form input, .reply-form textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 14px; background: #fff; color: var(--ink); }
+  .reply-form textarea { min-height: 60px; resize: vertical; }
+  .reply-form .rf-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .reply-form .rf-actions .nav-btn { padding: 7px 14px; font-size: 13px; }
   .more-soon { grid-column: 1 / -1; text-align: center; font-size: 18px; font-weight: 600; color: var(--muted); padding: 26px 20px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
   .grid-head { grid-column: 1 / -1; font-size: 22px; margin-top: 8px; }
   .modal-info h3 { font-size: 20px; }
@@ -234,7 +251,6 @@
           <span class="brand-name" id="brandName"></span>
         </button>
         <div class="top-right">
-        <button class="chat-jump" id="chatJump" aria-label="Questions">💬 <span class="cj-txt" data-i18n="chatNav"></span></button>
         <div class="lang" role="group" aria-label="Language">
           <button data-lang="en">English</button>
           <button data-lang="hi">हिंदी</button>
@@ -451,10 +467,14 @@ const TEXT = {
     openYT: "Video not playing? Watch on YouTube ↗",
     next: "Next ▶", prev: "◀ Previous",
     moreSoon: "More videos coming soon!",
-    chatNav: "Request a video",
+    chatNav: "Request a Video",
     chatTitle: "Request a Video Topic",
     chatSub: "Tell Rishabh which topic you'd like a video on. Every week he reads the requests and makes videos.",
-    chatModeration: "Requests are public and moderated — Rishabh may remove any request. For your safety, only your first name and class are shown on the website; your full name and school are seen only by Rishabh. Please don't share phone numbers or addresses. Links aren't allowed. You can send one request every 30 seconds.",
+    chatModeration: "Requests and replies are public and moderated — Rishabh may remove any of them. For your safety, only your first name and class are shown on the website; your full name and school are seen only by Rishabh. Please don't share phone numbers or addresses. Links aren't allowed. You can post once every 30 seconds.",
+    reply: "Reply", replies: n => n === 1 ? "1 reply" : n + " replies",
+    replyNamePh: "Your first name", replyPh: "Write a reply…", replySend: "Send reply", replyCancel: "Cancel",
+    replyHost: "✓ Rishabh", replySent: "Reply posted!", replyNeedName: "Please enter your name.", replyEmpty: "Please write a reply.",
+    replyConfirmDelete: "Delete this reply for everyone?",
     reqName: "Your name", reqSchool: "School", reqGradeLbl: "Class", reqTopic: "Topic you'd like a video on",
     reqNamePh: "e.g. Asha Kumari", reqSchoolPh: "Your school's name", reqTopicPh: "e.g. How to divide fractions, or Question 7 from the Class 5–6 test",
     reqChoose: "Choose…", reqGrade: g => "Class " + g, reqGradeOther: "Other",
@@ -511,10 +531,14 @@ const TEXT = {
     openYT: "वीडियो नहीं चल रहा? YouTube पर देखें ↗",
     next: "अगला ▶", prev: "◀ पिछला",
     moreSoon: "और वीडियो जल्द आ रहे हैं!",
-    chatNav: "वीडियो माँगें",
+    chatNav: "वीडियो का अनुरोध करें",
     chatTitle: "वीडियो विषय का अनुरोध करें",
     chatSub: "ऋषभ को बताइए कि आप किस विषय पर वीडियो चाहते हैं। हर हफ़्ते वे अनुरोध पढ़कर वीडियो बनाते हैं।",
-    chatModeration: "अनुरोध सभी को दिखते हैं और इनकी निगरानी (मॉडरेशन) होती है — ऋषभ किसी भी अनुरोध को हटा सकते हैं। आपकी सुरक्षा के लिए वेबसाइट पर सिर्फ़ आपका पहला नाम और कक्षा दिखेगी; आपका पूरा नाम और स्कूल सिर्फ़ ऋषभ देख सकते हैं। कृपया फ़ोन नंबर या पता न लिखें। लिंक भेजने की अनुमति नहीं है। आप हर 30 सेकंड में एक अनुरोध भेज सकते हैं।",
+    chatModeration: "अनुरोध और जवाब सभी को दिखते हैं और इनकी निगरानी (मॉडरेशन) होती है — ऋषभ इनमें से किसी को भी हटा सकते हैं। आपकी सुरक्षा के लिए वेबसाइट पर सिर्फ़ आपका पहला नाम और कक्षा दिखेगी; आपका पूरा नाम और स्कूल सिर्फ़ ऋषभ देख सकते हैं। कृपया फ़ोन नंबर या पता न लिखें। लिंक भेजने की अनुमति नहीं है। आप हर 30 सेकंड में एक बार लिख सकते हैं।",
+    reply: "जवाब दें", replies: n => n + " जवाब",
+    replyNamePh: "आपका पहला नाम", replyPh: "अपना जवाब लिखें…", replySend: "जवाब भेजें", replyCancel: "रद्द करें",
+    replyHost: "✓ ऋषभ", replySent: "जवाब भेज दिया गया!", replyNeedName: "कृपया अपना नाम लिखें।", replyEmpty: "कृपया जवाब लिखें।",
+    replyConfirmDelete: "क्या यह जवाब सबके लिए हटाना है?",
     reqName: "आपका नाम", reqSchool: "स्कूल", reqGradeLbl: "कक्षा", reqTopic: "आप किस विषय पर वीडियो चाहते हैं",
     reqNamePh: "जैसे: आशा कुमारी", reqSchoolPh: "आपके स्कूल का नाम", reqTopicPh: "जैसे: भिन्नों का भाग कैसे करें, या कक्षा 5–6 की परीक्षा का प्रश्न 7",
     reqChoose: "चुनें…", reqGrade: g => "कक्षा " + g, reqGradeOther: "अन्य",
@@ -802,7 +826,7 @@ function renderTabs() {
         <button class="tab-btn" data-toggle="${tab}" aria-expanded="${openTab === tab}">${icon}${esc(t(tab))}<span class="caret"></span></button>
         <div class="dropdown" role="menu">${items}</div>
       </div>`;
-  }).join("");
+  }).join("") + `<button class="req-tab" data-req-jump>💬 ${esc(t("chatNav"))}</button>`;
 }
 function renderFeatured() {
   const dated = ALL.filter(v => v.group == null).sort(byDate)[0];
@@ -1209,7 +1233,7 @@ const CHAT_CONFIG = {
 const FB_SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
 const REQ_COOLDOWN_MS = 30000, REQ_TOPIC_MAX = 300, REQ_SHOW = 200;
 const GRADES = ["1","2","3","4","5","6","7","8","9","10","11","12","other"];
-const chat = { F: null, auth: null, db: null, user: null, reqs: [], priv: {}, loaded: false, error: "", timer: null, unPriv: null };
+const chat = { F: null, auth: null, db: null, user: null, reqs: [], priv: {}, replies: {}, loaded: false, error: "", timer: null, unPriv: null, replyOpen: "", rTimer: null };
 const chatConfigured = () => { const f = CHAT_CONFIG.firebase; return !!(f.apiKey && f.projectId && f.appId); };
 const chatIsOwner = () => !!(chat.user && !chat.user.isAnonymous && CHAT_CONFIG.ownerEmail &&
   String(chat.user.email || "").toLowerCase() === CHAT_CONFIG.ownerEmail.trim().toLowerCase());
@@ -1232,6 +1256,9 @@ async function chatInit() {
     fs.onSnapshot(q,
       snap => { chat.reqs = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })); chat.loaded = true; chat.error = ""; chatRender(); },
       () => { chat.error = "chatLoadError"; chatRender(); });
+    fs.onSnapshot(fs.query(fs.collection(chat.db, "replies"), fs.orderBy("createdAt", "asc"), fs.limit(2000)),
+      snap => { const r = {}; snap.docs.forEach(d => { const x = { id: d.id, ...d.data({ serverTimestamps: "estimate" }) }; (r[x.reqId] = r[x.reqId] || []).push(x); }); chat.replies = r; chatRender(); },
+      () => {});
   } catch (e) { chat.error = "chatLoadError"; chatRender(); }
   hostChatRender();
 }
@@ -1270,6 +1297,17 @@ function weekLabel(ws) {
 }
 function chatRender() {
   if (!$("chatBody")) return;
+  const act = document.activeElement, actId = act && act.id, selS = act && act.selectionStart, selE = act && act.selectionEnd;
+  const draft = { name: $("replyName") ? $("replyName").value : null, text: $("replyText") ? $("replyText").value : null,
+                  note: $("replyNote") ? [$("replyNote").textContent, $("replyNote").className] : null };
+  chatRenderInner();
+  if ($("replyName") && draft.name !== null) $("replyName").value = draft.name;
+  if ($("replyText") && draft.text !== null) $("replyText").value = draft.text;
+  if ($("replyNote") && draft.note) { $("replyNote").textContent = draft.note[0]; $("replyNote").className = draft.note[1]; }
+  if (actId && (actId === "replyName" || actId === "replyText") && $(actId)) { $(actId).focus({ preventScroll: true }); try { $(actId).setSelectionRange(selS, selE); } catch (e) {} }
+  replyTick();
+}
+function chatRenderInner() {
   [["chatName", "reqNamePh"], ["chatSchool", "reqSchoolPh"], ["chatText", "reqTopicPh"]].forEach(([id, k]) => $(id).placeholder = t(k));
   [["lblName", "reqName"], ["lblSchool", "reqSchool"], ["lblGrade", "reqGradeLbl"], ["lblTopic", "reqTopic"]].forEach(([id, k]) => $(id).textContent = t(k));
   const g = $("chatGrade"), gv = g.value;
@@ -1312,7 +1350,9 @@ function chatRender() {
             <span class="msg-time">${esc(r.d.toLocaleDateString(locale(), { day: "numeric", month: "short" }))}</span>
             ${r.status === "done" ? `<span class="req-done">${esc(t("reqDone"))}</span>` : ""}
             ${vid ? `<button class="req-watch" data-req-watch="${vid}" data-req-title="${esc(r.topic)}">${esc(t("reqWatch"))}</button>` : ""}
+            <button class="reply-btn" data-reply-open="${esc(r.id)}">↩ ${esc(t("reply"))}${(chat.replies[r.id] || []).length ? " (" + chat.replies[r.id].length + ")" : ""}</button>
           </div>
+          ${repliesHTML(r.id, owner)}
           ${owner ? `<div class="owner-row">
               <span class="priv">🔒 ${esc(p ? `${p.fullName} · ${p.school}` : t("reqPrivMissing"))}</span>
               ${r.status === "done"
@@ -1322,6 +1362,86 @@ function chatRender() {
             </div>` : ""}
         </div>`; }).join("")}
     </div>`; }).join("");
+}
+
+function repliesHTML(reqId, owner) {
+  const list = chat.replies[reqId] || [];
+  let h = list.length ? `<div class="replies">${list.map(x => `
+      <div class="reply ${x.host ? "host" : ""}">
+        <div class="r-head"><span class="r-name">${esc(x.name)}</span>${x.host ? `<span class="r-host">${esc(t("replyHost"))}</span>` : ""}
+          <span class="msg-time">${esc((tsDate(x.createdAt) || new Date()).toLocaleDateString(locale(), { day: "numeric", month: "short" }))}</span>
+          ${owner ? `<button class="r-del" data-reply-del="${esc(x.id)}">${esc(t("chatDelete"))}</button>` : ""}</div>
+        <div class="r-text">${esc(x.text)}</div>
+      </div>`).join("")}</div>` : "";
+  if (chat.replyOpen === reqId) {
+    h += `<form class="reply-form" data-reply-form="${esc(reqId)}">
+        <input id="replyName" maxlength="40" autocomplete="off" placeholder="${esc(t("replyNamePh"))}">
+        <textarea id="replyText" maxlength="300" placeholder="${esc(t("replyPh"))}"></textarea>
+        <div class="rf-actions">
+          <button class="nav-btn next" id="replySend" type="submit">${esc(t("replySend"))}</button>
+          <button class="nav-btn" type="button" data-reply-cancel>${esc(t("replyCancel"))}</button>
+          <span class="chat-note" id="replyNote"></span>
+        </div>
+      </form>`;
+  }
+  return h;
+}
+function replyTick() {
+  clearInterval(chat.rTimer);
+  const upd = () => {
+    const btn = $("replySend"); if (!btn) { clearInterval(chat.rTimer); return; }
+    const left = chatLeft();
+    btn.disabled = left > 0;
+    btn.textContent = left > 0 ? t("chatWait")(left) : t("replySend");
+    if (left <= 0) clearInterval(chat.rTimer);
+  };
+  upd(); if (chatLeft() > 0) chat.rTimer = setInterval(upd, 500);
+}
+function replyNote(key, kind) { const el = $("replyNote"); if (!el) return; el.className = "chat-note " + (kind || ""); el.textContent = key ? t(key) : ""; }
+function openReply(reqId) {
+  chat.replyOpen = chat.replyOpen === reqId ? "" : reqId;
+  chatRender();
+  if (chat.replyOpen && $("replyName")) {
+    let nm = "";
+    try { const me = JSON.parse(store.get("mathsite-req-me") || "null"); nm = me ? firstName(me.fullName) : ""; } catch (e) {}
+    $("replyName").value = chatIsOwner() ? (store.get("mathsite-owner-reply-name") || "Rishabh") : (store.get("mathsite-reply-name") || nm);
+    $("replyText").focus();
+  }
+}
+async function sendReply(reqId) {
+  if (!chat.F) return;
+  const name = firstName($("replyName").value);
+  const text = $("replyText").value.trim();
+  if (!name) return replyNote("replyNeedName", "bad");
+  if (!text) return replyNote("replyEmpty", "bad");
+  if (text.length > 300) return replyNote("chatTooLong", "bad");
+  if (chatHasLink(name) || chatHasLink(text)) return replyNote("chatNoLinks", "bad");
+  if (chatLeft() > 0) { const el = $("replyNote"); el.className = "chat-note bad"; el.textContent = t("chatWait")(chatLeft()); return; }
+  const F = chat.F;
+  $("replySend").disabled = true;
+  try {
+    if (!chat.user) chat.user = (await F.signInAnonymously(chat.auth)).user;
+    const uid = chat.user.uid;
+    const batch = F.writeBatch(chat.db);
+    batch.set(F.doc(F.collection(chat.db, "replies")), { reqId, name, text, uid, host: chatIsOwner(), createdAt: F.serverTimestamp() });
+    batch.set(F.doc(chat.db, "cooldowns", uid), { last: F.serverTimestamp() });   // same 30-second limit as requests
+    await batch.commit();
+    store.set("mathsite-req-last", String(Date.now()));
+    store.set(chatIsOwner() ? "mathsite-owner-reply-name" : "mathsite-reply-name", name);
+    $("replyText").value = "";
+    replyNote("replySent", "ok");
+  } catch (err) {
+    const code = String((err && (err.code || err.message)) || "");
+    if (code.includes("permission")) { store.set("mathsite-req-last", String(Date.now())); replyNote("chatRejected", "bad"); }
+    else replyNote("chatSendError", "bad");
+  }
+  chatTick(); replyTick();
+}
+async function deleteReply(id) {
+  if (!chatIsOwner() || !id) return;
+  if (!confirm(t("replyConfirmDelete"))) return;
+  try { const F = chat.F, b = F.writeBatch(chat.db); b.delete(F.doc(chat.db, "replies", id)); await b.commit(); }
+  catch (e) { alert(t("chatDeleteError")); }
 }
 
 async function chatSend(e) {
@@ -1367,6 +1487,7 @@ async function chatDelete(id) {
     const F = chat.F, b = F.writeBatch(chat.db);
     b.delete(F.doc(chat.db, "requests", id));
     b.delete(F.doc(chat.db, "requestsPrivate", id));
+    (chat.replies[id] || []).forEach(x => b.delete(F.doc(chat.db, "replies", x.id)));
     await b.commit();
   } catch (e) { alert(t("chatDeleteError")); }
 }
@@ -1400,7 +1521,7 @@ function hostChatRender() {
   if (!CHAT_CONFIG.ownerEmail) { box.textContent = "Add your Google email as ownerEmail in CHAT_CONFIG in index.html so you can manage requests."; inBtn.hidden = outBtn.hidden = true; return; }
   if (!chat.F) { box.textContent = "Loading…"; inBtn.hidden = outBtn.hidden = true; return; }
   if (chatIsOwner()) {
-    box.textContent = `✓ Signed in as ${chat.user.email}. Open the website — each request now shows the student's full name and school (only you see these), plus “Mark video made” and “Delete” buttons.`;
+    box.textContent = `✓ Signed in as ${chat.user.email}. Open the website — each request now shows the student's full name and school (only you see these), plus “Mark video made” and “Delete” buttons. Your replies get a “✓ Rishabh” badge, and you can delete any reply.`;
     inBtn.hidden = true; outBtn.hidden = false;
   } else if (chat.user && !chat.user.isAnonymous) {
     box.textContent = `Signed in as ${chat.user.email}, but this isn't the owner email (${CHAT_CONFIG.ownerEmail}). Sign out and sign in with the owner account.`;
@@ -1423,8 +1544,12 @@ $("chatBody").addEventListener("click", e => {
   const m = e.target.closest("[data-req-donebtn]"); if (m) return reqSetStatus(m.dataset.reqDonebtn, true);
   const u = e.target.closest("[data-req-undo]"); if (u) return reqSetStatus(u.dataset.reqUndo, false);
   const w = e.target.closest("[data-req-watch]"); if (w) return reqWatch(w.dataset.reqWatch, w.dataset.reqTitle);
+  const ro = e.target.closest("[data-reply-open]"); if (ro) return openReply(ro.dataset.replyOpen);
+  if (e.target.closest("[data-reply-cancel]")) { chat.replyOpen = ""; return chatRender(); }
+  const rd = e.target.closest("[data-reply-del]"); if (rd) return deleteReply(rd.dataset.replyDel);
 });
-$("chatJump").addEventListener("click", () => { $("chat").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("chatName").focus(), 500); });
+$("chatBody").addEventListener("submit", e => { const f = e.target.closest("[data-reply-form]"); if (f) { e.preventDefault(); sendReply(f.dataset.replyForm); } });
+document.addEventListener("click", e => { if (e.target.closest("[data-req-jump]")) { $("chat").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("chatName").focus({ preventScroll: true }), 600); } });
 try { const me = JSON.parse(store.get("mathsite-req-me") || "null"); if (me) { $("chatName").value = me.fullName || ""; $("chatSchool").value = me.school || ""; setTimeout(() => { $("chatGrade").value = me.grade || ""; }, 0); } } catch (e) {}
 window.chatRender = chatRender;
 chatRender();
