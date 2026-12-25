@@ -121,6 +121,48 @@
   .m-pos { color: var(--muted); font-size: 14px; font-weight: 600; }
   .skip-msg { width: 100%; height: 100%; display: grid; place-items: center; color: #fff; font-size: 18px; text-align: center; padding: 20px; background: #1b1f2a; }
   .dd-head { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 10px 10px 4px; }
+  .top-right { display: flex; align-items: center; gap: 10px; }
+  .chat-jump { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .chat-jump:hover { border-color: #c9c3b4; }
+  .chat { padding: 10px 0 70px; }
+  .chat-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px; }
+  .chat-rules { background: var(--gold-soft); border: 1px solid #efd9a8; color: #6b4a0b; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.5; margin-bottom: 16px; }
+  .chat-form { display: grid; gap: 10px; margin-bottom: 18px; }
+  .chat-form input, .chat-form textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; background: #fff; color: var(--ink); }
+  .chat-form textarea { resize: vertical; min-height: 80px; }
+  .chat-form input:focus, .chat-form textarea:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+  .chat-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .chat-count { font-size: 13px; color: var(--muted); }
+  .chat-note { flex: 1; font-size: 14px; font-weight: 600; min-width: 120px; }
+  .chat-note.ok { color: var(--ok); } .chat-note.bad { color: var(--danger); }
+  .chat-list { display: grid; gap: 10px; max-height: 520px; overflow-y: auto; }
+  .chat-empty { color: var(--muted); text-align: center; padding: 24px 10px; font-size: 15px; }
+  .msg-item { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: #fcfbf8; }
+  .msg-head { display: flex; align-items: baseline; gap: 10px; font-size: 14px; }
+  .msg-time { color: var(--muted); font-size: 12px; flex: 1; }
+  .msg-del { border: 1px solid #efc9c4; background: #fff; color: var(--danger); border-radius: 8px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+  .msg-text { margin-top: 4px; font-size: 15px; white-space: pre-wrap; word-break: break-word; }
+  @media (max-width: 480px) { .chat-jump { padding: 6px 10px; font-size: 13px; } .lang button { padding: 6px 10px; } .top-right { gap: 6px; } }
+  @media (max-width: 420px) { .cj-txt { display: none; } }
+  .req-row { display: grid; grid-template-columns: 1fr 1fr 160px; gap: 10px; }
+  .req-field { display: grid; gap: 5px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .req-field select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; font-size: 15px; background: #fff; color: var(--ink); }
+  .week { margin-bottom: 18px; }
+  .week-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid var(--line); padding-bottom: 6px; margin-bottom: 10px; }
+  .week-head h3 { font-size: 18px; }
+  .week-head span { font-size: 13px; color: var(--muted); font-weight: 600; }
+  .week-head .week-now { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 2px 10px; font-size: 12px; font-family: "Inter", sans-serif; vertical-align: middle; }
+  .week .msg-item { margin-bottom: 8px; }
+  .msg-item .msg-text { margin: 0 0 4px; font-weight: 600; }
+  .msg-item.done { border-color: #bfe3d6; background: #f2faf7; }
+  .req-by { font-size: 13px; color: var(--ink); }
+  .req-done { font-size: 12px; font-weight: 700; color: var(--ok); background: #e3f4ee; border-radius: 6px; padding: 2px 8px; }
+  .req-watch { border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 4px 12px; font-size: 12px; font-weight: 600; }
+  .owner-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .owner-row .priv { flex: 1; font-size: 13px; color: #6b4a0b; min-width: 160px; }
+  .msg-own { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 3px 10px; font-size: 12px; font-weight: 600; color: var(--ink); }
+  .msg-own.ok { border-color: #bfe3d6; color: var(--ok); }
+  @media (max-width: 640px) { .req-row { grid-template-columns: 1fr; } }
   .more-soon { grid-column: 1 / -1; text-align: center; font-size: 18px; font-weight: 600; color: var(--muted); padding: 26px 20px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
   .grid-head { grid-column: 1 / -1; font-size: 22px; margin-top: 8px; }
   .modal-info h3 { font-size: 20px; }
@@ -191,9 +233,12 @@
           <span class="logo">∑</span>
           <span class="brand-name" id="brandName"></span>
         </button>
+        <div class="top-right">
+        <button class="chat-jump" id="chatJump" aria-label="Questions">💬 <span class="cj-txt" data-i18n="chatNav"></span></button>
         <div class="lang" role="group" aria-label="Language">
           <button data-lang="en">English</button>
           <button data-lang="hi">हिंदी</button>
+        </div>
         </div>
       </div>
       <nav class="tabs" id="tabs"></nav>
@@ -224,6 +269,30 @@
         <div class="count" id="count"></div>
       </div>
       <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="chat" id="chat">
+      <div class="library-head">
+        <h2 data-i18n="chatTitle"></h2>
+        <div class="count" data-i18n="chatSub"></div>
+      </div>
+      <div class="chat-card">
+        <div class="chat-rules">🛡️ <span data-i18n="chatModeration"></span></div>
+        <form id="chatForm" class="chat-form" hidden>
+          <div class="req-row">
+            <label class="req-field"><span id="lblName"></span><input id="chatName" maxlength="60" autocomplete="off"></label>
+            <label class="req-field"><span id="lblSchool"></span><input id="chatSchool" maxlength="80" autocomplete="off"></label>
+            <label class="req-field req-grade"><span id="lblGrade"></span><select id="chatGrade"></select></label>
+          </div>
+          <label class="req-field"><span id="lblTopic"></span><textarea id="chatText" maxlength="300" rows="3"></textarea></label>
+          <div class="chat-actions">
+            <span id="chatCount" class="chat-count">0 / 300</span>
+            <span id="chatNote" class="chat-note"></span>
+            <button id="chatSend" class="nav-btn next" type="submit"></button>
+          </div>
+        </form>
+        <div id="chatBody" class="chat-list"></div>
+      </div>
     </section>
   </main>
 
@@ -342,6 +411,16 @@
       <div id="manageList"></div>
     </section>
   </div>
+
+  <section class="panel">
+    <h2>Video topic requests</h2>
+    <p>Students submit topic requests on the website (one every 30 seconds), grouped by week. Only you can see their full names and schools, mark requests as “Video made”, and delete requests.</p>
+    <p id="hostChatStatus" style="color:var(--ink);font-weight:500"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn primary" id="chatLoginBtn" hidden>Sign in with Google</button>
+      <button class="btn" id="chatLogoutBtn" hidden>Sign out of request management</button>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -372,6 +451,36 @@ const TEXT = {
     openYT: "Video not playing? Watch on YouTube ↗",
     next: "Next ▶", prev: "◀ Previous",
     moreSoon: "More videos coming soon!",
+    chatNav: "Request a video",
+    chatTitle: "Request a Video Topic",
+    chatSub: "Tell Rishabh which topic you'd like a video on. Every week he reads the requests and makes videos.",
+    chatModeration: "Requests are public and moderated — Rishabh may remove any request. For your safety, only your first name and class are shown on the website; your full name and school are seen only by Rishabh. Please don't share phone numbers or addresses. Links aren't allowed. You can send one request every 30 seconds.",
+    reqName: "Your name", reqSchool: "School", reqGradeLbl: "Class", reqTopic: "Topic you'd like a video on",
+    reqNamePh: "e.g. Asha Kumari", reqSchoolPh: "Your school's name", reqTopicPh: "e.g. How to divide fractions, or Question 7 from the Class 5–6 test",
+    reqChoose: "Choose…", reqGrade: g => "Class " + g, reqGradeOther: "Other",
+    reqNeedName: "Please enter your name.", reqNeedSchool: "Please enter your school.", reqNeedGrade: "Please choose your class.",
+    reqWeek: (a, b) => "Week of " + a + " – " + b, reqThisWeek: "This week",
+    reqCount: n => n === 1 ? "1 request" : n + " requests", reqDoneCount: n => n + " answered",
+    reqDone: "✓ Video made", reqWatch: "Watch ▶",
+    reqMarkDone: "✓ Mark video made", reqUndo: "Undo “video made”",
+    reqAskLink: "Paste the YouTube link of the video you made for this request (or leave empty):",
+    reqBadLink: "That doesn't look like a YouTube link. Nothing was changed.",
+    reqPrivMissing: "(full name/school not available)",
+    chatSendBtn: "Submit request",
+    chatWait: n => "Wait " + n + "s",
+    chatSent: "Thank you! Your request is posted.",
+    chatEmpty: "Please write the topic you'd like a video on.",
+    chatTooLong: "The topic can be up to 300 characters.",
+    chatNoLinks: "Links aren't allowed.",
+    chatRejected: "Your request wasn't sent. Please wait 30 seconds and try again.",
+    chatSendError: "Couldn't send right now. Please check your internet and try again.",
+    chatLoadError: "The requests couldn't load right now. Please try again later.",
+    chatLoading: "Loading requests…",
+    chatNone: "No requests yet — be the first to ask for a topic!",
+    chatSetup: "Topic requests are coming soon.",
+    chatDelete: "Delete",
+    chatConfirmDelete: "Delete this request for everyone?",
+    chatDeleteError: "Couldn't make that change. Make sure you're signed in as the owner.",
     skipping: "This video isn't available — going to the next one…",
     unavailable: "This video isn't available.",
     loading: "Loading videos…",
@@ -402,6 +511,36 @@ const TEXT = {
     openYT: "वीडियो नहीं चल रहा? YouTube पर देखें ↗",
     next: "अगला ▶", prev: "◀ पिछला",
     moreSoon: "और वीडियो जल्द आ रहे हैं!",
+    chatNav: "वीडियो माँगें",
+    chatTitle: "वीडियो विषय का अनुरोध करें",
+    chatSub: "ऋषभ को बताइए कि आप किस विषय पर वीडियो चाहते हैं। हर हफ़्ते वे अनुरोध पढ़कर वीडियो बनाते हैं।",
+    chatModeration: "अनुरोध सभी को दिखते हैं और इनकी निगरानी (मॉडरेशन) होती है — ऋषभ किसी भी अनुरोध को हटा सकते हैं। आपकी सुरक्षा के लिए वेबसाइट पर सिर्फ़ आपका पहला नाम और कक्षा दिखेगी; आपका पूरा नाम और स्कूल सिर्फ़ ऋषभ देख सकते हैं। कृपया फ़ोन नंबर या पता न लिखें। लिंक भेजने की अनुमति नहीं है। आप हर 30 सेकंड में एक अनुरोध भेज सकते हैं।",
+    reqName: "आपका नाम", reqSchool: "स्कूल", reqGradeLbl: "कक्षा", reqTopic: "आप किस विषय पर वीडियो चाहते हैं",
+    reqNamePh: "जैसे: आशा कुमारी", reqSchoolPh: "आपके स्कूल का नाम", reqTopicPh: "जैसे: भिन्नों का भाग कैसे करें, या कक्षा 5–6 की परीक्षा का प्रश्न 7",
+    reqChoose: "चुनें…", reqGrade: g => "कक्षा " + g, reqGradeOther: "अन्य",
+    reqNeedName: "कृपया अपना नाम लिखें।", reqNeedSchool: "कृपया अपने स्कूल का नाम लिखें।", reqNeedGrade: "कृपया अपनी कक्षा चुनें।",
+    reqWeek: (a, b) => a + " – " + b + " का सप्ताह", reqThisWeek: "इस हफ़्ते",
+    reqCount: n => n + " अनुरोध", reqDoneCount: n => n + " का वीडियो बना",
+    reqDone: "✓ वीडियो बन गया", reqWatch: "देखें ▶",
+    reqMarkDone: "✓ वीडियो बन गया", reqUndo: "“वीडियो बन गया” हटाएँ",
+    reqAskLink: "इस अनुरोध के लिए बनाए गए वीडियो का YouTube लिंक डालें (या खाली छोड़ दें):",
+    reqBadLink: "यह YouTube लिंक नहीं लगता। कुछ नहीं बदला गया।",
+    reqPrivMissing: "(पूरा नाम/स्कूल उपलब्ध नहीं)",
+    chatSendBtn: "अनुरोध भेजें",
+    chatWait: n => n + " सेकंड रुकें",
+    chatSent: "धन्यवाद! आपका अनुरोध दिख रहा है।",
+    chatEmpty: "कृपया वह विषय लिखें जिस पर आप वीडियो चाहते हैं।",
+    chatTooLong: "विषय अधिकतम 300 अक्षरों का हो सकता है।",
+    chatNoLinks: "लिंक भेजने की अनुमति नहीं है।",
+    chatRejected: "आपका अनुरोध नहीं भेजा गया। 30 सेकंड रुककर फिर कोशिश करें।",
+    chatSendError: "अभी अनुरोध नहीं भेजा जा सका। अपना इंटरनेट जाँचकर फिर कोशिश करें।",
+    chatLoadError: "अभी अनुरोध लोड नहीं हो सके। कृपया बाद में कोशिश करें।",
+    chatLoading: "अनुरोध लोड हो रहे हैं…",
+    chatNone: "अभी कोई अनुरोध नहीं — सबसे पहले विषय माँगें!",
+    chatSetup: "विषय अनुरोध जल्द शुरू होंगे।",
+    chatDelete: "हटाएँ",
+    chatConfirmDelete: "क्या यह अनुरोध सबके लिए हटाना है?",
+    chatDeleteError: "यह बदलाव नहीं हो सका। जाँचें कि आप मालिक के खाते से साइन इन हैं।",
     skipping: "यह वीडियो उपलब्ध नहीं है — अगला वीडियो चल रहा है…",
     unavailable: "यह वीडियो उपलब्ध नहीं है।",
     loading: "वीडियो लोड हो रहे हैं…",
@@ -717,7 +856,7 @@ function renderGrid() {
   $("library").hidden = !list.length && !st.loading && st.failed.length > 0;
   renderPlaylists();
 }
-function renderAll() { renderStatic(); renderTabs(); renderFeatured(); renderGrid(); }
+function renderAll() { renderStatic(); renderTabs(); renderFeatured(); renderGrid(); if (window.chatRender) window.chatRender(); }
 
 /* ---------- Player with Previous / Next ---------- */
 let seq = [], seqPos = -1, curVid = "", modalPlayer = null, skipTimer = null;
@@ -1050,5 +1189,248 @@ host.token = store.get("mathsite-token") || "";
 window.addEventListener("hashchange", route);
 loadPublic().then(route);
 </script>
+
+<script>
+/* =====================================================================
+   📝 VIDEO TOPIC REQUESTS — students ask for topics, grouped by week
+   Uses a free Google Firebase project to store requests.
+   Follow "Request board setup steps.txt", then paste your settings below.
+   ===================================================================== */
+const CHAT_CONFIG = {
+  firebase: {
+    apiKey: "AIzaSyABdJem-WuVE1B0s5iE5Ue7rNyRcEmLm2Q",            // ← paste from Firebase (Project settings → Your apps → Config)
+    authDomain: "math-with-rishabh.firebaseapp.com",
+    projectId: "math-with-rishabh",
+    appId: "1:407050555503:web:d2996206395cede18cfd9a"
+  },
+  ownerEmail: ""           // ← your Google email (lowercase). Only this account can manage requests.
+};
+
+const FB_SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
+const REQ_COOLDOWN_MS = 30000, REQ_TOPIC_MAX = 300, REQ_SHOW = 200;
+const GRADES = ["1","2","3","4","5","6","7","8","9","10","11","12","other"];
+const chat = { F: null, auth: null, db: null, user: null, reqs: [], priv: {}, loaded: false, error: "", timer: null, unPriv: null };
+const chatConfigured = () => { const f = CHAT_CONFIG.firebase; return !!(f.apiKey && f.projectId && f.appId); };
+const chatIsOwner = () => !!(chat.user && !chat.user.isAnonymous && CHAT_CONFIG.ownerEmail &&
+  String(chat.user.email || "").toLowerCase() === CHAT_CONFIG.ownerEmail.trim().toLowerCase());
+const chatHasLink = s => /(https?:\/\/|www\.)/i.test(s);
+const chatLeft = () => Math.max(0, Math.ceil((+(store.get("mathsite-req-last") || 0) + REQ_COOLDOWN_MS - Date.now()) / 1000));
+const gradeLabel = g => g === "other" ? t("reqGradeOther") : t("reqGrade")(g);
+const firstName = s => String(s || "").trim().split(/\s+/)[0].slice(0, 40);
+
+async function chatInit() {
+  if (!chatConfigured()) { chatRender(); hostChatRender(); return; }
+  try {
+    const [app, auth, fs] = await Promise.all([
+      import(FB_SDK + "firebase-app.js"), import(FB_SDK + "firebase-auth.js"), import(FB_SDK + "firebase-firestore.js")]);
+    chat.F = { ...app, ...auth, ...fs };
+    const a = app.initializeApp(CHAT_CONFIG.firebase);
+    chat.auth = auth.getAuth(a);
+    chat.db = fs.getFirestore(a);
+    auth.onAuthStateChanged(chat.auth, u => { chat.user = u; watchPrivate(); chatRender(); hostChatRender(); });
+    const q = fs.query(fs.collection(chat.db, "requests"), fs.orderBy("createdAt", "desc"), fs.limit(REQ_SHOW));
+    fs.onSnapshot(q,
+      snap => { chat.reqs = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })); chat.loaded = true; chat.error = ""; chatRender(); },
+      () => { chat.error = "chatLoadError"; chatRender(); });
+  } catch (e) { chat.error = "chatLoadError"; chatRender(); }
+  hostChatRender();
+}
+/* Full names and schools are private: only the owner can read them */
+function watchPrivate() {
+  if (chat.unPriv) { try { chat.unPriv(); } catch (e) {} chat.unPriv = null; chat.priv = {}; }
+  if (!chatIsOwner()) return;
+  const F = chat.F;
+  chat.unPriv = F.onSnapshot(F.query(F.collection(chat.db, "requestsPrivate"), F.limit(1000)),
+    snap => { chat.priv = {}; snap.docs.forEach(d => chat.priv[d.id] = d.data()); chatRender(); }, () => {});
+}
+
+function chatNote(key, kind, arg) {
+  const el = $("chatNote"); if (!el) return;
+  el.dataset.key = key || ""; el.dataset.kind = kind || ""; el.dataset.arg = arg ?? "";
+  el.className = "chat-note " + (kind || "");
+  el.textContent = key ? (typeof TEXT[lang][key] === "function" ? TEXT[lang][key](arg) : t(key)) : "";
+}
+function chatTick() {
+  clearInterval(chat.timer);
+  const upd = () => {
+    const left = chatLeft(), btn = $("chatSend"); if (!btn) return;
+    btn.disabled = left > 0 || !chat.F;
+    btn.textContent = left > 0 ? t("chatWait")(left) : t("chatSendBtn");
+    if (left <= 0) clearInterval(chat.timer);
+  };
+  upd(); if (chatLeft() > 0) chat.timer = setInterval(upd, 500);
+}
+const locale = () => lang === "hi" ? "hi-IN" : "en-US";
+function tsDate(ts) { try { return ts && ts.toDate ? ts.toDate() : null; } catch (e) { return null; } }
+function weekStart(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }   // weeks run Monday–Sunday
+function weekLabel(ws) {
+  const we = new Date(ws); we.setDate(we.getDate() + 6);
+  const f = o => d => d.toLocaleDateString(locale(), o);
+  return t("reqWeek")(f({ day: "numeric", month: "short" })(ws), f({ day: "numeric", month: "short", year: "numeric" })(we));
+}
+function chatRender() {
+  if (!$("chatBody")) return;
+  [["chatName", "reqNamePh"], ["chatSchool", "reqSchoolPh"], ["chatText", "reqTopicPh"]].forEach(([id, k]) => $(id).placeholder = t(k));
+  [["lblName", "reqName"], ["lblSchool", "reqSchool"], ["lblGrade", "reqGradeLbl"], ["lblTopic", "reqTopic"]].forEach(([id, k]) => $(id).textContent = t(k));
+  const g = $("chatGrade"), gv = g.value;
+  g.innerHTML = `<option value="">${esc(t("reqChoose"))}</option>` + GRADES.map(x => `<option value="${x}">${esc(gradeLabel(x))}</option>`).join("");
+  g.value = gv;
+  $("chatCount").textContent = `${$("chatText").value.length} / ${REQ_TOPIC_MAX}`;
+  const n = $("chatNote"); if (n.dataset.key) chatNote(n.dataset.key, n.dataset.kind, n.dataset.arg);
+  if (!chatConfigured()) {
+    $("chatForm").hidden = true;
+    $("chatBody").innerHTML = `<div class="chat-empty">${esc(t("chatSetup"))}</div>`;
+    return;
+  }
+  $("chatForm").hidden = false;
+  chatTick();
+  if (chat.error) { $("chatBody").innerHTML = `<div class="chat-empty">${esc(t(chat.error))}</div>`; return; }
+  if (!chat.loaded) { $("chatBody").innerHTML = `<div class="chat-empty">${esc(t("chatLoading"))}</div>`; return; }
+  if (!chat.reqs.length) { $("chatBody").innerHTML = `<div class="chat-empty">${esc(t("chatNone"))}</div>`; return; }
+  const owner = chatIsOwner();
+  const groups = [];
+  chat.reqs.forEach(r => {
+    const d = tsDate(r.createdAt) || new Date();
+    const key = weekStart(d).getTime();
+    let gr = groups.find(x => x.key === key);
+    if (!gr) { gr = { key, items: [] }; groups.push(gr); }
+    gr.items.push({ ...r, d });
+  });
+  groups.sort((a, b) => b.key - a.key);
+  const thisWeek = weekStart(new Date()).getTime();
+  $("chatBody").innerHTML = groups.map(gr => {
+    const done = gr.items.filter(r => r.status === "done").length;
+    return `<div class="week">
+      <div class="week-head"><h3>${esc(weekLabel(new Date(gr.key)))}${gr.key === thisWeek ? ` <span class="week-now">${esc(t("reqThisWeek"))}</span>` : ""}</h3>
+        <span>${esc(t("reqCount")(gr.items.length))}${done ? " · " + esc(t("reqDoneCount")(done)) : ""}</span></div>
+      ${gr.items.map(r => {
+        const vid = r.status === "done" ? ytId(r.videoUrl || "") : "";
+        const p = chat.priv[r.id];
+        return `<div class="msg-item ${r.status === "done" ? "done" : ""}">
+          <div class="msg-text">${esc(r.topic)}</div>
+          <div class="msg-head"><span class="req-by">— ${esc(r.name)}, ${esc(gradeLabel(r.grade))}</span>
+            <span class="msg-time">${esc(r.d.toLocaleDateString(locale(), { day: "numeric", month: "short" }))}</span>
+            ${r.status === "done" ? `<span class="req-done">${esc(t("reqDone"))}</span>` : ""}
+            ${vid ? `<button class="req-watch" data-req-watch="${vid}" data-req-title="${esc(r.topic)}">${esc(t("reqWatch"))}</button>` : ""}
+          </div>
+          ${owner ? `<div class="owner-row">
+              <span class="priv">🔒 ${esc(p ? `${p.fullName} · ${p.school}` : t("reqPrivMissing"))}</span>
+              ${r.status === "done"
+                ? `<button class="msg-own" data-req-undo="${esc(r.id)}">${esc(t("reqUndo"))}</button>`
+                : `<button class="msg-own ok" data-req-donebtn="${esc(r.id)}">${esc(t("reqMarkDone"))}</button>`}
+              <button class="msg-del" data-chat-del="${esc(r.id)}">${esc(t("chatDelete"))}</button>
+            </div>` : ""}
+        </div>`; }).join("")}
+    </div>`; }).join("");
+}
+
+async function chatSend(e) {
+  e.preventDefault();
+  if (!chat.F) return;
+  const fullName = $("chatName").value.trim().slice(0, 60);
+  const school = $("chatSchool").value.trim().slice(0, 80);
+  const grade = $("chatGrade").value;
+  const topic = $("chatText").value.trim();
+  if (!fullName) return chatNote("reqNeedName", "bad");
+  if (!school) return chatNote("reqNeedSchool", "bad");
+  if (!GRADES.includes(grade)) return chatNote("reqNeedGrade", "bad");
+  if (!topic) return chatNote("chatEmpty", "bad");
+  if (topic.length > REQ_TOPIC_MAX) return chatNote("chatTooLong", "bad");
+  if ([fullName, school, topic].some(chatHasLink)) return chatNote("chatNoLinks", "bad");
+  if (chatLeft() > 0) return chatNote("chatWait", "bad", chatLeft());
+  const F = chat.F;
+  $("chatSend").disabled = true;
+  try {
+    if (!chat.user) chat.user = (await F.signInAnonymously(chat.auth)).user;
+    const uid = chat.user.uid;
+    const ref = F.doc(F.collection(chat.db, "requests"));
+    const batch = F.writeBatch(chat.db);
+    batch.set(ref, { name: firstName(fullName), grade, topic, uid, createdAt: F.serverTimestamp() });       // public
+    batch.set(F.doc(chat.db, "requestsPrivate", ref.id), { fullName, school, uid });                       // only Rishabh can read
+    batch.set(F.doc(chat.db, "cooldowns", uid), { last: F.serverTimestamp() });                            // 30-second limit, checked by Firebase
+    await batch.commit();
+    store.set("mathsite-req-last", String(Date.now()));
+    store.set("mathsite-req-me", JSON.stringify({ fullName, school, grade }));
+    $("chatText").value = "";
+    chatNote("chatSent", "ok");
+  } catch (err) {
+    const code = String((err && (err.code || err.message)) || "");
+    if (code.includes("permission")) { store.set("mathsite-req-last", String(Date.now())); chatNote("chatRejected", "bad"); }
+    else chatNote("chatSendError", "bad");
+  }
+  chatRender();
+}
+async function chatDelete(id) {
+  if (!chatIsOwner() || !id) return;
+  if (!confirm(t("chatConfirmDelete"))) return;
+  try {
+    const F = chat.F, b = F.writeBatch(chat.db);
+    b.delete(F.doc(chat.db, "requests", id));
+    b.delete(F.doc(chat.db, "requestsPrivate", id));
+    await b.commit();
+  } catch (e) { alert(t("chatDeleteError")); }
+}
+async function reqSetStatus(id, done) {
+  if (!chatIsOwner() || !id) return;
+  let videoUrl = "";
+  if (done) {
+    const ans = prompt(t("reqAskLink"), "");
+    if (ans === null) return;
+    videoUrl = ans.trim();
+    if (videoUrl && !ytId(videoUrl)) { alert(t("reqBadLink")); return; }
+    if (videoUrl) videoUrl = "https://youtu.be/" + ytId(videoUrl);
+  }
+  try { await chat.F.updateDoc(chat.F.doc(chat.db, "requests", id), { status: done ? "done" : "open", videoUrl }); }
+  catch (e) { alert(t("chatDeleteError")); }
+}
+function reqWatch(vid, title) {
+  if (typeof stopPlayer === "function") stopPlayer();
+  curVid = ""; seq = []; seqPos = -1;
+  $("frame").innerHTML = `<iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/${vid}?autoplay=1&rel=0" allow="${IFRAME_ALLOW}" allowfullscreen title="${esc(title)}"></iframe>`;
+  $("mTitle").textContent = title; $("mDesc").textContent = "";
+  $("modalNav").hidden = true;
+  $("modal").classList.add("open"); $("modal").setAttribute("aria-hidden", "false");
+}
+
+/* Host Dashboard: sign in with Google to manage requests */
+function hostChatRender() {
+  const box = $("hostChatStatus"); if (!box) return;
+  const inBtn = $("chatLoginBtn"), outBtn = $("chatLogoutBtn");
+  if (!chatConfigured()) { box.textContent = "The request board isn't set up yet. Follow “Request board setup steps.txt”, then paste your Firebase settings into CHAT_CONFIG in index.html."; inBtn.hidden = outBtn.hidden = true; return; }
+  if (!CHAT_CONFIG.ownerEmail) { box.textContent = "Add your Google email as ownerEmail in CHAT_CONFIG in index.html so you can manage requests."; inBtn.hidden = outBtn.hidden = true; return; }
+  if (!chat.F) { box.textContent = "Loading…"; inBtn.hidden = outBtn.hidden = true; return; }
+  if (chatIsOwner()) {
+    box.textContent = `✓ Signed in as ${chat.user.email}. Open the website — each request now shows the student's full name and school (only you see these), plus “Mark video made” and “Delete” buttons.`;
+    inBtn.hidden = true; outBtn.hidden = false;
+  } else if (chat.user && !chat.user.isAnonymous) {
+    box.textContent = `Signed in as ${chat.user.email}, but this isn't the owner email (${CHAT_CONFIG.ownerEmail}). Sign out and sign in with the owner account.`;
+    inBtn.hidden = true; outBtn.hidden = false;
+  } else {
+    box.textContent = `Sign in with your Google account (${CHAT_CONFIG.ownerEmail}) to see full names and schools, mark requests as done, and delete requests.`;
+    inBtn.hidden = false; outBtn.hidden = true;
+  }
+}
+$("chatLoginBtn").addEventListener("click", async () => {
+  try { await chat.F.signInWithPopup(chat.auth, new chat.F.GoogleAuthProvider()); }
+  catch (e) { hostMsg("Google sign-in didn't work (" + (e.code || e.message) + "). Check that your github.io address is in Firebase → Authentication → Settings → Authorized domains.", "bad"); }
+});
+$("chatLogoutBtn").addEventListener("click", async () => { try { await chat.F.signOut(chat.auth); } catch (e) {} });
+
+$("chatForm").addEventListener("submit", chatSend);
+$("chatText").addEventListener("input", () => { $("chatCount").textContent = `${$("chatText").value.length} / ${REQ_TOPIC_MAX}`; });
+$("chatBody").addEventListener("click", e => {
+  const d = e.target.closest("[data-chat-del]"); if (d) return chatDelete(d.dataset.chatDel);
+  const m = e.target.closest("[data-req-donebtn]"); if (m) return reqSetStatus(m.dataset.reqDonebtn, true);
+  const u = e.target.closest("[data-req-undo]"); if (u) return reqSetStatus(u.dataset.reqUndo, false);
+  const w = e.target.closest("[data-req-watch]"); if (w) return reqWatch(w.dataset.reqWatch, w.dataset.reqTitle);
+});
+$("chatJump").addEventListener("click", () => { $("chat").scrollIntoView({ behavior: "smooth" }); setTimeout(() => $("chatName").focus(), 500); });
+try { const me = JSON.parse(store.get("mathsite-req-me") || "null"); if (me) { $("chatName").value = me.fullName || ""; $("chatSchool").value = me.school || ""; setTimeout(() => { $("chatGrade").value = me.grade || ""; }, 0); } } catch (e) {}
+window.chatRender = chatRender;
+chatRender();
+if (store.get("mathsite-req-me")) { try { $("chatGrade").value = JSON.parse(store.get("mathsite-req-me")).grade || ""; } catch (e) {} }
+chatInit();
+</script>
+
 </body>
 </html>
