@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -631,8 +631,8 @@ function ytId(link) {
 /* =====================================================================
    PUBLIC SITE
    ===================================================================== */
-let lang = store.get("mathsite-lang") || "en";
-if (!TEXT[lang]) lang = "en";
+let lang = store.get("mathsite-lang") || "hi";   // Hindi by default; a visitor's own choice is remembered
+if (!TEXT[lang]) lang = "hi";
 let VIDEOS = normalize(null);
 let ALL = [];
 let currentTab = "home";
