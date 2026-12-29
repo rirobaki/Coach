@@ -203,7 +203,7 @@
   .deck-card:fullscreen .deck-track { background: #111; }
   .deck-card:fullscreen .deck-pos { color: #ddd; }
   @media (max-width: 640px) { .deck-arrow { width: 36px; height: 36px; font-size: 24px; } .deck-arrow.prev { left: 6px; } .deck-arrow.next { right: 6px; } .deck-card { padding: 8px; } }
-  .visits { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .visits { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
   .more-soon { grid-column: 1 / -1; text-align: center; font-size: 18px; font-weight: 600; color: var(--muted); padding: 26px 20px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
   .grid-head { grid-column: 1 / -1; font-size: 22px; margin-top: 8px; }
   .modal-info h3 { font-size: 20px; }
@@ -291,7 +291,6 @@
         <span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow"></span></span>
         <h1 data-i18n="heroTitle"></h1>
         <p class="lead" data-i18n="heroLead"></p>
-        <div class="visits" id="visits" hidden>👀 <span id="visitTxt"></span></div>
       </div>
       <div class="featured" id="featured"></div>
     </section>
@@ -369,6 +368,7 @@
     <div class="wrap">
       <div data-i18n="footerNote"></div>
       <div class="credit">Website by Rishabh Jha</div>
+      <div class="visits" id="visits" hidden>👀 <span id="visitTxt"></span></div>
     </div>
   </footer>
 
