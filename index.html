@@ -180,6 +180,30 @@
   .reply-form textarea { min-height: 60px; resize: vertical; }
   .reply-form .rf-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .reply-form .rf-actions .nav-btn { padding: 7px 14px; font-size: 13px; }
+  main section { scroll-margin-top: 124px; }
+  @media (max-width: 640px) { main section { scroll-margin-top: 196px; } }
+  .deck { padding: 8px 0 26px; }
+  .deck-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); padding: 12px; }
+  .deck-view { position: relative; }
+  .deck-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 12px; scrollbar-width: none; outline: none; background: #f2efe8; }
+  .deck-track::-webkit-scrollbar { display: none; }
+  .deck-track:focus-visible { box-shadow: 0 0 0 3px var(--accent-soft); }
+  .deck-slide { flex: 0 0 100%; scroll-snap-align: center; scroll-snap-stop: always; margin: 0; }
+  .deck-slide img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; user-select: none; }
+  .deck-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); color: var(--ink); font-size: 30px; line-height: 1; box-shadow: 0 4px 14px rgba(0,0,0,.18); display: grid; place-items: center; padding-bottom: 4px; }
+  .deck-arrow.prev { left: 10px; } .deck-arrow.next { right: 10px; }
+  .deck-arrow:disabled { opacity: 0; pointer-events: none; }
+  .deck-bar { display: flex; align-items: center; gap: 12px; padding: 10px 4px 2px; flex-wrap: wrap; }
+  .deck-dots { display: flex; gap: 6px; flex: 1; flex-wrap: wrap; }
+  .deck-dots button { width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0; background: #d9d3c4; }
+  .deck-dots button.on { background: var(--ink); width: 26px; border-radius: 999px; }
+  .deck-pos { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .deck-full { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .deck-card:fullscreen { display: flex; flex-direction: column; justify-content: center; background: #111; border-radius: 0; padding: 16px; }
+  .deck-card:fullscreen .deck-track { background: #111; }
+  .deck-card:fullscreen .deck-pos { color: #ddd; }
+  @media (max-width: 640px) { .deck-arrow { width: 36px; height: 36px; font-size: 24px; } .deck-arrow.prev { left: 6px; } .deck-arrow.next { right: 6px; } .deck-card { padding: 8px; } }
+  .visits { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
   .more-soon { grid-column: 1 / -1; text-align: center; font-size: 18px; font-weight: 600; color: var(--muted); padding: 26px 20px; border: 2px dashed var(--line); border-radius: var(--radius); background: var(--surface); }
   .grid-head { grid-column: 1 / -1; font-size: 22px; margin-top: 8px; }
   .modal-info h3 { font-size: 20px; }
@@ -267,8 +291,37 @@
         <span class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow"></span></span>
         <h1 data-i18n="heroTitle"></h1>
         <p class="lead" data-i18n="heroLead"></p>
+        <div class="visits" id="visits" hidden>👀 <span id="visitTxt"></span></div>
       </div>
       <div class="featured" id="featured"></div>
+    </section>
+
+    <section class="deck" id="deck" aria-roledescription="carousel">
+      <div class="library-head">
+        <h2 data-i18n="deckTitle"></h2>
+        <div class="count" data-i18n="deckSub"></div>
+      </div>
+      <div class="deck-card" id="deckCard">
+        <div class="deck-view">
+          <div class="deck-track" id="deckTrack" tabindex="0">
+          <figure class="deck-slide"><img src="slides/slide-1.jpg" width="1600" height="900" alt="गणित की नींव मज़बूत करें — ग्रामीण प्रतिभा खोज परीक्षा 2026 के नतीजे और आगे का रास्ता" draggable="false"></figure>
+          <figure class="deck-slide"><img src="slides/slide-2.jpg" width="1600" height="900" alt="गणित में हमारे बच्चे सबसे पीछे हैं: 10 में से 4 बच्चों को गणित में लगभग शून्य अंक; औसत अंक बाकी विषय 29%, गणित 16%" loading="lazy" draggable="false"></figure>
+          <figure class="deck-slide"><img src="slides/slide-3.jpg" width="1600" height="900" alt="मुख्य बात 1: कक्षा 6 के बाद गणित वहीं रुक जाता है — कक्षा 3 से 8 तक बाकी विषयों और गणित के औसत अंक" loading="lazy" draggable="false"></figure>
+          <figure class="deck-slide"><img src="slides/slide-4.jpg" width="1600" height="900" alt="मुख्य बात 2: कमज़ोरी छोटी कक्षाओं से शुरू होती है — गणित में एक भी अंक न पाने वाले बच्चे: कक्षा 3 में 58% से कक्षा 8 में 16%" loading="lazy" draggable="false"></figure>
+          <figure class="deck-slide"><img src="slides/slide-5.jpg" width="1600" height="900" alt="मुख्य बात 3: होशियार बच्चे भी गणित में पीछे हैं — सबसे अच्छे 25 बच्चे: बाकी विषयों में 62%, गणित में 38%" loading="lazy" draggable="false"></figure>
+          <figure class="deck-slide"><img src="slides/slide-6.jpg" width="1600" height="900" alt="समाधान: Math with Rishabh — हर हफ़्ते नया वीडियो, हिंदी और अंग्रेज़ी में, अपना सवाल भेजें" loading="lazy" draggable="false"></figure>
+          <figure class="deck-slide"><img src="slides/slide-7.jpg" width="1600" height="900" alt="माता-पिता क्या कर सकते हैं: हर हफ़्ते साथ देखें, रोज़ 15 मिनट गणित, हिम्मत बढ़ाएँ" loading="lazy" draggable="false"></figure>
+          <figure class="deck-slide"><img src="slides/slide-8.jpg" width="1600" height="900" alt="2027 का लक्ष्य: गणित में 10% से ज़्यादा अंक लाने वाले बच्चे 56% से 75% तक" loading="lazy" draggable="false"></figure>
+          </div>
+          <button class="deck-arrow prev" id="deckPrev" aria-label="Previous slide">‹</button>
+          <button class="deck-arrow next" id="deckNext" aria-label="Next slide">›</button>
+        </div>
+        <div class="deck-bar">
+          <div class="deck-dots" id="deckDots"></div>
+          <span class="deck-pos" id="deckPos">1 / 8</span>
+          <button class="deck-full" id="deckFull" data-i18n="deckFull" hidden></button>
+        </div>
+      </div>
     </section>
 
     <section class="playlists" id="playlists" hidden>
@@ -467,6 +520,10 @@ const TEXT = {
     openYT: "Video not playing? Watch on YouTube ↗",
     next: "Next ▶", prev: "◀ Previous",
     moreSoon: "More videos coming soon!",
+    deckTitle: "Exam Results 2026: Let's Strengthen Math",
+    deckSub: "Swipe or use the arrows to go through the slides.",
+    deckFull: "⛶ Full screen",
+    visits: n => n + (n === "1" ? " visit" : " visits") + " so far",
     chatNav: "Request a Video",
     chatTitle: "Request a Video Topic",
     chatSub: "Tell Rishabh which topic you'd like a video on. Every week he reads the requests and makes videos.",
@@ -531,6 +588,10 @@ const TEXT = {
     openYT: "वीडियो नहीं चल रहा? YouTube पर देखें ↗",
     next: "अगला ▶", prev: "◀ पिछला",
     moreSoon: "और वीडियो जल्द आ रहे हैं!",
+    deckTitle: "परीक्षा के नतीजे 2026: गणित की नींव मज़बूत करें",
+    deckSub: "स्लाइड देखने के लिए स्वाइप करें या तीर दबाएँ।",
+    deckFull: "⛶ पूरी स्क्रीन",
+    visits: n => "अब तक " + n + " बार देखा गया",
     chatNav: "वीडियो का अनुरोध करें",
     chatTitle: "वीडियो विषय का अनुरोध करें",
     chatSub: "ऋषभ को बताइए कि आप किस विषय पर वीडियो चाहते हैं। हर हफ़्ते वे अनुरोध पढ़कर वीडियो बनाते हैं।",
@@ -992,6 +1053,40 @@ document.addEventListener("keydown", e => {
   if ($("modal").classList.contains("open") && e.key === "ArrowLeft" && !$("prevBtn").disabled && !$("modalNav").hidden) $("prevBtn").click();
 });
 
+/* ---------- Slideshow (exam results) ---------- */
+(function deck() {
+  const track = $("deckTrack"); if (!track) return;
+  const slides = [...track.querySelectorAll(".deck-slide")], n = slides.length;
+  $("deckDots").innerHTML = slides.map((_, i) => `<button aria-label="Slide ${i + 1}" data-deck-go="${i}"></button>`).join("");
+  const cur = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  const go = i => { i = Math.max(0, Math.min(n - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" }); };
+  function update() {
+    const i = cur();
+    $("deckPos").textContent = `${i + 1} / ${n}`;
+    $("deckPrev").disabled = i <= 0; $("deckNext").disabled = i >= n - 1;
+    [...$("deckDots").children].forEach((d, k) => d.classList.toggle("on", k === i));
+  }
+  let raf = 0;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  $("deckPrev").addEventListener("click", () => go(cur() - 1));
+  $("deckNext").addEventListener("click", () => go(cur() + 1));
+  $("deckDots").addEventListener("click", e => { const b = e.target.closest("[data-deck-go]"); if (b) go(+b.dataset.deckGo); });
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(cur() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(cur() - 1); }
+  });
+  // keep the same slide in view when the screen size changes
+  let keep = 0; window.addEventListener("resize", () => { const i = keep; track.style.scrollBehavior = "auto"; track.scrollLeft = i * track.clientWidth; track.style.scrollBehavior = ""; });
+  track.addEventListener("scroll", () => { keep = cur(); }, { passive: true });
+  const card = $("deckCard");
+  if (card.requestFullscreen) {
+    $("deckFull").hidden = false;
+    $("deckFull").addEventListener("click", () => { if (document.fullscreenElement) document.exitFullscreen(); else card.requestFullscreen().catch(() => {}); });
+    document.addEventListener("fullscreenchange", () => setTimeout(() => { track.style.scrollBehavior = "auto"; track.scrollLeft = keep * track.clientWidth; track.style.scrollBehavior = ""; update(); }, 50));
+  }
+  update();
+})();
+
 /* =====================================================================
    HOST DASHBOARD  —  saves videos.json to your GitHub repo.
    Only someone with a GitHub token that can write to the repo can publish.
@@ -1233,7 +1328,7 @@ const CHAT_CONFIG = {
 const FB_SDK = "https://www.gstatic.com/firebasejs/10.14.1/";
 const REQ_COOLDOWN_MS = 30000, REQ_TOPIC_MAX = 300, REQ_SHOW = 200;
 const GRADES = ["1","2","3","4","5","6","7","8","9","10","11","12","other"];
-const chat = { F: null, auth: null, db: null, user: null, reqs: [], priv: {}, replies: {}, loaded: false, error: "", timer: null, unPriv: null, replyOpen: "", rTimer: null };
+const chat = { F: null, auth: null, db: null, user: null, reqs: [], priv: {}, replies: {}, loaded: false, error: "", timer: null, unPriv: null, replyOpen: "", rTimer: null, visits: 0 };
 const chatConfigured = () => { const f = CHAT_CONFIG.firebase; return !!(f.apiKey && f.projectId && f.appId); };
 const chatIsOwner = () => !!(chat.user && !chat.user.isAnonymous && CHAT_CONFIG.ownerEmail &&
   String(chat.user.email || "").toLowerCase() === CHAT_CONFIG.ownerEmail.trim().toLowerCase());
@@ -1256,12 +1351,30 @@ async function chatInit() {
     fs.onSnapshot(q,
       snap => { chat.reqs = snap.docs.map(d => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) })); chat.loaded = true; chat.error = ""; chatRender(); },
       () => { chat.error = "chatLoadError"; chatRender(); });
+    initVisits(fs);
     fs.onSnapshot(fs.query(fs.collection(chat.db, "replies"), fs.orderBy("createdAt", "asc"), fs.limit(2000)),
       snap => { const r = {}; snap.docs.forEach(d => { const x = { id: d.id, ...d.data({ serverTimestamps: "estimate" }) }; (r[x.reqId] = r[x.reqId] || []).push(x); }); chat.replies = r; chatRender(); },
       () => {});
   } catch (e) { chat.error = "chatLoadError"; chatRender(); }
   hostChatRender();
 }
+/* Visitor counter: +1 once per browser tab session, shown live in the hero */
+function initVisits(fs) {
+  const ref = fs.doc(chat.db, "stats", "visits");
+  fs.onSnapshot(ref, s => { chat.visits = s.exists() ? (+s.data().count || 0) : 0; renderVisits(); }, () => {});
+  let counted = false;
+  try { counted = sessionStorage.getItem("mathsite-visit-counted") === "1"; } catch (e) {}
+  if (!counted && location.hash !== "#host") {
+    try { sessionStorage.setItem("mathsite-visit-counted", "1"); } catch (e) {}
+    fs.setDoc(ref, { count: fs.increment(1) }, { merge: true }).catch(() => { try { sessionStorage.removeItem("mathsite-visit-counted"); } catch (e) {} });
+  }
+}
+function renderVisits() {
+  const el = $("visits"); if (!el) return;
+  el.hidden = !(chat.visits > 0);
+  if (chat.visits > 0) $("visitTxt").textContent = t("visits")(chat.visits.toLocaleString(locale()));
+}
+
 /* Full names and schools are private: only the owner can read them */
 function watchPrivate() {
   if (chat.unPriv) { try { chat.unPriv(); } catch (e) {} chat.unPriv = null; chat.priv = {}; }
@@ -1306,6 +1419,7 @@ function chatRender() {
   if ($("replyNote") && draft.note) { $("replyNote").textContent = draft.note[0]; $("replyNote").className = draft.note[1]; }
   if (actId && (actId === "replyName" || actId === "replyText") && $(actId)) { $(actId).focus({ preventScroll: true }); try { $(actId).setSelectionRange(selS, selE); } catch (e) {} }
   replyTick();
+  renderVisits();
 }
 function chatRenderInner() {
   [["chatName", "reqNamePh"], ["chatSchool", "reqSchoolPh"], ["chatText", "reqTopicPh"]].forEach(([id, k]) => $(id).placeholder = t(k));
